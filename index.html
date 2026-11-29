@@ -3,38 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0C0B0A" />
+    <meta name="theme-color" content="#070605" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <title>Sommouns · 个人作品与专题导航</title>
+    <title>Sommouns · 个人作品与专题馆</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg: #0c0b0a;
-        --surface: rgba(24, 21, 18, 0.88);
-        --border: rgba(201, 162, 91, 0.22);
-        --border-hover: rgba(201, 162, 91, 0.6);
-        --text: #f5efe6;
-        --text-sub: #aea394;
-        --muted: #7d7366;
-        --gold: #c9a25b;
-        --gold-light: #e4c88e;
-        --red: #b8332a;
+        --bg: #070605;
+        --surface: linear-gradient(180deg, rgba(20, 18, 15, 0.94) 0%, rgba(12, 10, 9, 0.98) 100%);
+        --border: rgba(212, 175, 106, 0.16);
+        --border-hover: rgba(212, 175, 106, 0.52);
+        --text: #f4efe6;
+        --text-sub: #a19687;
+        --muted: #6f6559;
+        --gold: #d4af6a;
+        --gold-light: #ebd2a0;
       }
       html.light {
-        --bg: #f6f1e7;
-        --surface: rgba(255, 252, 246, 0.94);
-        --border: rgba(138, 101, 34, 0.2);
-        --border-hover: rgba(138, 101, 34, 0.55);
-        --text: #1c1814;
+        --bg: #f6f1e8;
+        --surface: rgba(255, 252, 247, 0.96);
+        --border: rgba(138, 101, 34, 0.16);
+        --border-hover: rgba(138, 101, 34, 0.48);
+        --text: #191512;
         --text-sub: #5c5246;
         --muted: #857a6d;
-        --gold: #a6792c;
-        --gold-light: #8a6522;
+        --gold: #9a7126;
+        --gold-light: #825e1f;
       }
       * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
       body {
@@ -42,114 +41,100 @@
         background: var(--bg);
         color: var(--text);
         font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
-        background-image:
-          radial-gradient(circle at 18% 12%, rgba(201, 162, 91, 0.12), transparent 42%),
-          radial-gradient(circle at 82% 20%, rgba(184, 51, 42, 0.1), transparent 40%),
-          linear-gradient(to right, rgba(201, 162, 91, 0.035) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(201, 162, 91, 0.035) 1px, transparent 1px);
-        background-size: 100% 100%, 100% 100%, 60px 60px, 60px 60px;
-        transition: background-color 0.25s ease, color 0.25s ease;
-        padding-bottom: max(2rem, env(safe-area-inset-bottom));
+        background-image: radial-gradient(ellipse 75% 42% at 50% 0%, rgba(212, 175, 106, 0.065), transparent 70%);
+        transition: background-color 0.3s ease, color 0.3s ease;
+        padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
       }
       .serif { font-family: "Noto Serif SC", Georgia, serif; }
       header {
         position: sticky; top: 0; z-index: 30;
-        backdrop-filter: blur(18px);
-        background: rgba(12, 11, 10, 0.85);
+        backdrop-filter: blur(20px);
+        background: rgba(7, 6, 5, 0.85);
         border-bottom: 1px solid var(--border);
         padding-top: env(safe-area-inset-top);
       }
-      html.light header { background: rgba(246, 241, 231, 0.9); }
-      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
-      .nav-inner { height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
-      .avatar {
+      html.light header { background: rgba(246, 241, 232, 0.9); }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+      .nav-inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+      .monogram {
         width: 34px; height: 34px; border-radius: 999px;
-        background: linear-gradient(135deg, var(--red), var(--gold));
-        display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #fff;
-        box-shadow: 0 4px 14px rgba(201, 162, 91, 0.25);
+        border: 1px solid rgba(212, 175, 106, 0.5);
+        background: radial-gradient(circle at 35% 30%, #24201c, #0a0908);
+        display: grid; place-items: center; font-weight: 600; font-size: 14px; color: var(--gold-light);
       }
-      .brand-title { font-size: 17px; font-weight: 700; letter-spacing: 0.04em; }
-      .brand-sub { font-size: 11px; color: var(--muted); }
-      .nav-actions { display: flex; align-items: center; gap: 8px; }
+      .brand-title { font-size: 16px; font-weight: 600; letter-spacing: 0.1em; }
+      .nav-actions { display: flex; align-items: center; gap: 10px; }
       .btn-ghost {
         border: 1px solid var(--border); background: transparent; color: var(--text-sub);
-        padding: 7px 12px; border-radius: 999px; font-size: 12px; cursor: pointer;
-        text-decoration: none; transition: all 0.2s;
+        padding: 6px 14px; border-radius: 999px; font-size: 12px; letter-spacing: 0.06em;
+        cursor: pointer; text-decoration: none; transition: all 0.25s;
       }
-      .btn-ghost:hover { border-color: var(--border-hover); color: var(--text); }
-      main { padding: 34px 0 48px; }
-      .hero { margin-bottom: 30px; }
+      .btn-ghost:hover { border-color: var(--border-hover); color: var(--gold-light); }
+      main { padding: 52px 0 64px; }
+      .hero { margin-bottom: 48px; max-width: 680px; }
       .eyebrow {
-        display: inline-flex; align-items: center; gap: 6px;
-        padding: 4px 12px; border-radius: 999px; font-size: 12px;
-        border: 1px solid rgba(201, 162, 91, 0.45); color: var(--gold-light);
-        background: rgba(201, 162, 91, 0.12); margin-bottom: 14px;
+        display: inline-flex; align-items: center; gap: 10px;
+        font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase;
+        color: var(--gold); margin-bottom: 18px;
       }
-      h1 { font-size: clamp(28px, 4.8vw, 44px); line-height: 1.18; font-weight: 800; margin-bottom: 10px; }
-      .lead { color: var(--text-sub); font-size: 14px; line-height: 1.75; max-width: 640px; }
-      /* Responsive & Foldable Inner-Screen (>=680px) Crease-Safe 2-Column Grid */
-      .grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+      .eyebrow::before { content: ""; width: 28px; height: 1px; background: rgba(212, 175, 106, 0.55); }
+      h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; font-weight: 600; letter-spacing: 0.06em; margin-bottom: 14px; }
+      .lead { color: var(--text-sub); font-size: 14px; line-height: 1.85; font-weight: 300; }
+      .grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
       @media (min-width: 680px) {
-        .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+        .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
       }
       .card {
         display: flex; flex-direction: column; text-decoration: none; color: inherit;
-        background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
-        overflow: hidden; transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+        background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+        overflow: hidden; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
       }
       .card:hover {
         transform: translateY(-4px); border-color: var(--border-hover);
-        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
       }
-      .card-cover { position: relative; aspect-ratio: 16 / 9; background: #161310; overflow: hidden; }
-      .card-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s ease; }
-      .card:hover .card-cover img { transform: scale(1.05); }
+      .card-cover { position: relative; aspect-ratio: 16 / 10; background: #0d0b09; overflow: hidden; }
+      .card-cover img {
+        width: 100%; height: 100%; object-fit: cover;
+        filter: brightness(0.95) contrast(1.05);
+        transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .card:hover .card-cover img { transform: scale(1.04); }
       .card-cover::after {
         content: ""; position: absolute; inset: 0;
-        background: linear-gradient(to top, rgba(12, 11, 10, 0.88), rgba(12, 11, 10, 0.12) 55%, transparent);
-      }
-      .badge {
-        position: absolute; top: 14px; left: 14px; z-index: 2;
-        padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
-        background: var(--red); color: #fff; box-shadow: 0 4px 12px rgba(184, 51, 42, 0.4);
+        background: linear-gradient(to top, rgba(12, 10, 9, 0.82), transparent 55%);
       }
       .path-pill {
-        position: absolute; top: 14px; right: 14px; z-index: 2;
-        padding: 4px 10px; border-radius: 999px; font-size: 11px;
-        background: rgba(12, 11, 10, 0.78); color: var(--gold-light);
-        border: 1px solid rgba(201, 162, 91, 0.4); backdrop-filter: blur(8px);
+        position: absolute; bottom: 14px; left: 18px; z-index: 2;
+        font-size: 11px; letter-spacing: 0.14em; color: var(--gold-light);
         font-family: ui-monospace, SFMono-Regular, monospace;
       }
-      .card-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-      .card-title { font-size: 21px; font-weight: 700; line-height: 1.3; }
-      .card-sub { font-size: 13px; color: var(--gold-light); margin-top: 2px; }
-      .card-desc { font-size: 13px; color: var(--text-sub); line-height: 1.7; flex: 1; }
-      .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-      .tag {
-        font-size: 11px; padding: 3px 9px; border-radius: 8px;
-        background: rgba(201, 162, 91, 0.12); color: var(--gold-light);
-      }
+      .card-body { padding: 26px 26px 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+      .card-title { font-size: 22px; font-weight: 600; letter-spacing: 0.04em; line-height: 1.3; }
+      .card-sub { font-size: 12px; letter-spacing: 0.1em; color: var(--gold); margin-top: 4px; }
+      .card-desc { font-size: 13px; color: var(--text-sub); line-height: 1.8; flex: 1; font-weight: 300; }
       .cta {
-        display: inline-flex; align-items: center; justify-content: space-between;
-        padding-top: 12px; border-top: 1px solid var(--border);
-        font-size: 13px; font-weight: 600; color: var(--gold-light);
+        display: flex; align-items: center; justify-content: space-between;
+        padding-top: 16px; margin-top: 4px; border-top: 1px solid var(--border);
+        font-size: 12px; letter-spacing: 0.12em; color: var(--gold-light);
       }
       .card-slot {
-        border-style: dashed; border-color: var(--border); justify-content: center;
-        align-items: center; text-align: center; padding: 36px 24px; gap: 10px;
-        min-height: 280px; background: rgba(201, 162, 91, 0.03);
+        border-style: dashed; justify-content: center; align-items: center; text-align: center;
+        padding: 48px 28px; gap: 12px; min-height: 320px; background: rgba(212, 175, 106, 0.02);
+        box-shadow: none;
       }
       .card-slot:hover { transform: none; box-shadow: none; }
-      .slot-icon {
-        width: 48px; height: 48px; border-radius: 14px;
+      .slot-ring {
+        width: 48px; height: 48px; border-radius: 999px;
         border: 1px dashed var(--border-hover); display: grid; place-items: center;
-        color: var(--gold); font-size: 24px;
+        color: var(--gold); font-size: 20px; font-weight: 300;
       }
       footer {
-        margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border);
-        display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
-        font-size: 12px; color: var(--muted);
+        margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
+        display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+        font-size: 11px; letter-spacing: 0.08em; color: var(--muted);
       }
     </style>
   </head>
@@ -157,40 +142,36 @@
     <header>
       <div class="wrap nav-inner">
         <a class="brand" href="./">
-          <div class="avatar serif">S</div>
-          <div>
-            <div class="brand-title serif">Sommouns · 作品集</div>
-            <div class="brand-sub">sommouns.github.io</div>
-          </div>
+          <div class="monogram serif">S</div>
+          <span class="brand-title serif">SOMMOUNS</span>
         </a>
         <div class="nav-actions">
           <a class="btn-ghost" href="https://github.com/sommouns" target="_blank" rel="noreferrer">GitHub</a>
-          <button class="btn-ghost" id="themeBtn" type="button">日/夜切换</button>
+          <button class="btn-ghost" id="themeBtn" type="button">日 / 夜</button>
         </div>
       </div>
     </header>
 
     <main class="wrap">
       <section class="hero">
-        <div class="eyebrow">个人主页导航 · 支持手机与折叠屏内屏</div>
-        <h1 class="serif">专题应用与数字作品馆</h1>
+        <div class="eyebrow">CURATED DIGITAL ARCHIVE</div>
+        <h1 class="serif">专题应用与典藏馆</h1>
         <p class="lead">
-          所有专题项目均以独立子路径部署在 <code>sommouns.github.io/&lt;项目路径&gt;/</code> 下，互不干扰、按需扩展。点击下方卡片进入对应专题。
+          每个专题独立部署于专属子路径下，随时扩展新页面。适配桌面、手机竖屏及折叠屏展开内屏。
         </p>
       </section>
 
       <section class="grid" id="appGrid"></section>
 
       <footer>
-        <span>© Sommouns · Hosted on GitHub Pages</span>
-        <span>新增页面只需新建仓库开启 Pages 并在 apps.json 追加一项</span>
+        <span>© SOMMOUNS · GITHUB PAGES</span>
+        <span>EXTENSIBLE VIA APPS.JSON</span>
       </footer>
     </main>
 
     <script>
       const root = document.documentElement;
-      const savedTheme = localStorage.getItem('sommouns_hub_theme');
-      if (savedTheme === 'light') root.classList.add('light');
+      if (localStorage.getItem('sommouns_hub_theme') === 'light') root.classList.add('light');
       document.getElementById('themeBtn').addEventListener('click', () => {
         const isLight = root.classList.toggle('light');
         localStorage.setItem('sommouns_hub_theme', isLight ? 'light' : 'dark');
@@ -207,10 +188,8 @@
             {
               title: '一饭封神 · 封神食谱典藏馆',
               subtitle: '第一季 & 第二季全收录精细家用复刻指南',
-              description: '完整收录 80 道节目高光名菜、49 位大小厨档案与 10 场巅峰对决，配备节目正片原图、掌勺倒计时与折叠屏内屏双页模式。',
+              description: '收录 80 道节目高光名菜与 49 位主厨档案，黑金高级餐饮视觉、精准克重换算、掌勺倒计时与折叠屏内屏双页阅读。',
               path: '/yifan-fengshen/',
-              badge: '精选上线',
-              tags: ['80道名菜', '49位主厨', '节目原图', '折叠屏适配'],
               cover: 'https://sommouns.github.io/yifan-fengshen/images/hero-banner.jpg'
             }
           ];
@@ -219,7 +198,6 @@
         const cardsHtml = apps.map((app) => `
           <a class="card" href="${app.path}">
             <div class="card-cover">
-              <span class="badge">${app.badge || '上线中'}</span>
               <span class="path-pill">${app.path}</span>
               <img src="${app.cover}" alt="${app.title}" loading="lazy" />
             </div>
@@ -229,9 +207,8 @@
                 <div class="card-sub">${app.subtitle || ''}</div>
               </div>
               <p class="card-desc">${app.description || ''}</p>
-              <div class="tags">${(app.tags || []).map((t) => `<span class="tag">#${t}</span>`).join('')}</div>
               <div class="cta">
-                <span>进入专题应用</span>
+                <span>进入品鉴</span>
                 <span>→</span>
               </div>
             </div>
@@ -240,10 +217,10 @@
 
         const slotHtml = `
           <div class="card card-slot">
-            <div class="slot-icon">+</div>
-            <h2 class="card-title serif" style="font-size: 18px;">预留扩展专题位</h2>
-            <p class="card-desc" style="flex:0; max-width: 320px;">
-              后续随时可以新增更多页面或应用（如 <code>/tools/</code>、<code>/notes/</code>、<code>/gallery/</code>），自动挂载在同一域名下。
+            <div class="slot-ring">+</div>
+            <h2 class="card-title serif" style="font-size: 18px;">预留扩展专题</h2>
+            <p class="card-desc" style="flex:0; max-width: 280px;">
+              后续新增专题页自动挂载至同域名子路径，保持首页简洁有序。
             </p>
           </div>
         `;
