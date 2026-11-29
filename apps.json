@@ -1,0 +1,14 @@
+[
+  {
+    "id": "yifan-fengshen",
+    "title": "一饭封神 · 封神食谱典藏馆",
+    "subtitle": "第一季 & 第二季全收录精细家用复刻指南",
+    "description": "完整收录 80 道节目高光名菜、49 位大小厨档案与 10 场巅峰对决，配备 24 道节目正片原图实拍、39 位官方厨师定妆照、克重动态换算、掌勺倒计时与折叠屏内屏双页展开模式。",
+    "path": "/yifan-fengshen/",
+    "badge": "精选上线",
+    "status": "live",
+    "tags": ["80道名菜", "49位主厨", "节目原图", "折叠屏适配"],
+    "cover": "https://sommouns.github.io/yifan-fengshen/images/hero-banner.jpg",
+    "accent": "#C9A25B"
+  }
+]
